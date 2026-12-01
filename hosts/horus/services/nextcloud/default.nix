@@ -5,8 +5,13 @@
   port = 8081;
   stateDir = "/srv/nextcloud";
 in {
-  # Optional Pocket ID login; drop this import to use local accounts only.
-  imports = [./pocketid.nix];
+  imports = [
+    # Keep: cleans up after the optional modules below.
+    ./appconfig.nix
+    ./collabora.nix
+    # Optional Pocket ID login; drop this import to use local accounts only.
+    ./pocketid.nix
+  ];
 
   # Resolve locally; don't depend on AdGuard.
   networking.hosts."127.0.0.1" = [domain];
@@ -37,6 +42,8 @@ in {
       "overwrite.cli.url" = "https://${domain}";
       # Read the real client IP from Caddy's X-Forwarded-For.
       trusted_proxies = ["127.0.0.1"];
+      # Collabora and Pocket ID resolve to loopback.
+      allow_local_remote_servers = true;
     };
   };
 

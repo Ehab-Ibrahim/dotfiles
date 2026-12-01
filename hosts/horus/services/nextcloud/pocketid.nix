@@ -22,8 +22,6 @@ in {
   };
 
   services.nextcloud.settings = {
-    # id.hooba.be is loopback-mapped.
-    allow_local_remote_servers = true;
     oidc_login_provider_url = issuer;
     oidc_login_client_id = clientId;
     oidc_login_client_secret = "";
