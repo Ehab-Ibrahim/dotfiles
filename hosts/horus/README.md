@@ -12,6 +12,10 @@ Headless home server: Lenovo Y50-70 laptop, lid closed, wired Ethernet.
 - `secrets.yaml`: sops-encrypted secrets.
 - `hardware-configuration.nix`: generated at install.
 
+horus is built from the `nixpkgs-stable` input (`nixos-26.11`); desktops and
+standalone Home Manager use `nixos-unstable`. Home Manager on horus uses the
+system's pkgs (`useGlobalPkgs = true`), so its packages are 26.11 versions too.
+
 ## Services
 
 Each module in `services/` owns everything for its service, so dropping its

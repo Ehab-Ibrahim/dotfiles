@@ -10,5 +10,10 @@
   # Ship dotfiles with each deploy instead of linking into a ~/dotfiles clone
   dotfiles.mutable = false;
 
-  home.stateVersion = "26.11";
+  # Home Manager is shared at unstable, while horus' pkgs are 26.11; the
+  # release-check warning is expected here (packages still come from 26.11).
+  home = {
+    enableNixpkgsReleaseCheck = false;
+    stateVersion = "26.11";
+  };
 }

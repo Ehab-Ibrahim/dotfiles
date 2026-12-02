@@ -2,16 +2,19 @@
   description = "Your new nix config";
 
   inputs = {
-    # Nixpkgs
+    # Nixpkgs: unstable for desktops and standalone home-manager
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    # Home manager
+    # Nixpkgs: stable for horus' system (services, kernel, etc.)
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
+
+    # Home manager; horus uses the system's (stable) pkgs via useGlobalPkgs
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    # Declarative disk partitioning (horus)
+    # Declarative disk partitioning (horus only)
     disko.url = "github:nix-community/disko";
-    disko.inputs.nixpkgs.follows = "nixpkgs";
+    disko.inputs.nixpkgs.follows = "nixpkgs-stable";
 
     # Nix GL
     nixgl.url = "github:nix-community/nixGL";
@@ -20,14 +23,15 @@
     # AI agents; no `follows`, so its binary cache hits
     llm-agents.url = "github:numtide/llm-agents.nix";
 
-    # Secrets management
+    # Secrets management (horus only)
     sops-nix.url = "github:Mic92/sops-nix";
-    sops-nix.inputs.nixpkgs.follows = "nixpkgs";
+    sops-nix.inputs.nixpkgs.follows = "nixpkgs-stable";
   };
 
   outputs = {
     self,
     nixpkgs,
+    nixpkgs-stable,
     home-manager,
     ...
   } @ inputs: let
@@ -52,7 +56,7 @@
     # NixOS configuration entrypoint
     # Available through 'nixos-rebuild --flake .#your-hostname'
     nixosConfigurations = {
-      horus = nixpkgs.lib.nixosSystem {
+      horus = nixpkgs-stable.lib.nixosSystem {
         specialArgs = {inherit inputs outputs;};
         modules = [
           inputs.disko.nixosModules.disko
