@@ -11,8 +11,10 @@
       ./services/beszel
       ./services/caddy.nix
       ./services/pocket-id
+      ./services/navidrome
       ./services/nextcloud
       ./services/tailscale.nix
+      ./services/tinyauth.nix
     ]
     ++ lib.optional (builtins.pathExists ./hardware-configuration.nix) ./hardware-configuration.nix;
 

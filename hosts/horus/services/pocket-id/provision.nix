@@ -35,7 +35,8 @@
     };
 in {
   options.services.pocket-id.provision = lib.mkOption {
-    type = with lib.types; attrsOf attrs;
+    # anything: merges nested attrs, so several modules can add to one entry.
+    type = with lib.types; attrsOf anything;
     default = {};
     description = "Groups and clients per service; format in ./provision.py.";
   };
