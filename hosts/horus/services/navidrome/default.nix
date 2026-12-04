@@ -20,6 +20,8 @@ in {
       # Users come from the Remote-User header set by Caddy; unknown users are
       # created on first visit, the first one as admin.
       ExtAuth.TrustedSources = "127.0.0.1/32";
+      # Jellyfin apps at /jellyfin sign in via Quick Connect: no password needed.
+      Jellyfin.Enabled = true;
     };
   };
   # /srv must be mounted first.
