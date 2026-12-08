@@ -50,10 +50,12 @@ in {
 
   services.beszel.agent = {
     enable = true;
+    # Needs raw disk access; unwinds PrivateDevices/PrivateUsers/NoNewPrivileges.
+    smartmon.enable = true;
     environment = {
       # Loopback only; the hub is on this host.
       LISTEN = "127.0.0.1:${toString agentPort}";
-      EXTRA_FILESYSTEMS = "/srv";
+      EXTRA_FILESYSTEMS = "/srv__srv"; # "__label": the LV would show as dm-1.
     };
     environmentFile = "${hub.dataDir}/agent.env";
   };
