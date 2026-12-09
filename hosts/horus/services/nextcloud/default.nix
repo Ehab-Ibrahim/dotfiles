@@ -1,11 +1,12 @@
 # Nextcloud at https://cloud.hooba.be.
-# State: /srv/nextcloud, /srv/postgresql; back up before reinstall.
+# State: /srv/nextcloud, /srv/postgresql; backed up by ./backup.nix.
 {pkgs, ...}: let
   domain = "cloud.hooba.be";
   port = 8081;
   stateDir = "/srv/nextcloud";
 in {
   imports = [
+    ./backup.nix
     # Keep: cleans up after the optional modules below.
     ./appconfig.nix
     ./collabora.nix

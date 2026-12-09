@@ -7,6 +7,7 @@
 }: {
   imports =
     [
+      ./backup.nix
       ./services/adguard.nix
       ./services/beszel
       ./services/caddy.nix
