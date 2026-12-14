@@ -17,6 +17,7 @@ in {
       email = "hooba91@gmail.com";
       lock_timeout = 4 * 3600;
       pinentry = pinentry-rbw;
+      ssh_confirm = true;
     };
   };
 
