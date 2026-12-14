@@ -1,4 +1,6 @@
 git:
+  # Each fetch is an SSH login, which rbw asks to approve
+  autoFetch: false
   diffRenderers:
     # Fall back to plain git output until mise installs delta
     - name: delta

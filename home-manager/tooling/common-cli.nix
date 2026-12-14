@@ -65,6 +65,8 @@
   # file will be created, breaking lazygit
   # Make sure to at least add something in the settings
   programs.lazygit.settings.update.method = "never";
+  # Each fetch is an SSH login, which rbw asks to approve
+  programs.lazygit.settings.git.autoFetch = false;
 
   # Starship
   programs.starship.enable = true;
