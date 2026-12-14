@@ -21,6 +21,15 @@
 # Set to a directory (without a trailing /) to use this config only in repos under it
 git_workdir = ""
 
+# Git identity: pick one
+[git-personal]
+depends = ["git"]
+files = { "dotfiles/gitconfig/personal" = "~/.config/git/eibrahim/profile" }
+
+[git-work]
+depends = ["git"]
+files = { "dotfiles/gitconfig/work" = "~/.config/git/eibrahim/profile" }
+
 [ssh.files]
 "dotfiles/ssh/config" = "~/.ssh/config"
 "dotfiles/ssh/rc" = "~/.ssh/rc"

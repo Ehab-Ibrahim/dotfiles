@@ -1,7 +1,5 @@
 [user]
-    email = e.m.ibrahim@outlook.com
     name = Ehab Ibrahim
-    signingkey = key::ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIICue7k+YhwVJinX1QZQH6gtUfX2VJ98Ho/ptS6YMrtG
 [commit]
 	gpgsign = true
 [gpg]
@@ -23,6 +21,9 @@
     conflictstyle = diff3
 [diff]
     colorMoved = default
+# Identity, from the git-personal or git-work package
+[include]
+    path = ~/.config/git/eibrahim/profile
 # Machine-specific overrides (e.g. a work email); must stay last so its values win
 [include]
     path = ~/.config/git/eibrahim/local
