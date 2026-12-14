@@ -2,7 +2,7 @@
   imports = [
     ./ai.nix
     ./common-cli.nix
-    ./git.nix
+    ./git
     ./helix.nix
     ./nixos-deploy.nix
     ./lsps.nix

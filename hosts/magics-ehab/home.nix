@@ -20,5 +20,9 @@
     ../../home-manager/tooling
     ../../home-manager/hdl
     ../../home-manager/services
+    ../../home-manager/services/wsl2-ssh-agent.nix
+    ../../home-manager/tooling/git/work.nix
   ];
+
+  work.sshAgentSocket = "$XDG_RUNTIME_DIR/wsl2-ssh-agent.sock";
 }
