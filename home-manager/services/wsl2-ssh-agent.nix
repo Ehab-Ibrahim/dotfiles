@@ -8,7 +8,8 @@
       # Clear a stale socket
       ExecStartPre = "${pkgs.coreutils}/bin/rm -f %t/wsl2-ssh-agent.sock";
       ExecStart = "${pkgs.wsl2-ssh-agent}/bin/wsl2-ssh-agent -foreground -socket %t/wsl2-ssh-agent.sock";
-      Restart = "on-failure";
+      # Also restart after a clean exit, which on-failure skips
+      Restart = "always";
       RestartSec = 5;
     };
     Install = {
