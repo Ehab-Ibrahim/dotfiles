@@ -3,7 +3,7 @@
     ../../home-manager/settings/home-manager.nix
     ../../home-manager/shell/fish.nix
     ../../home-manager/tooling/common-cli.nix
-    ../../home-manager/tooling/git.nix
+    ../../home-manager/tooling/git
     ../../home-manager/tooling/helix.nix
   ];
 
